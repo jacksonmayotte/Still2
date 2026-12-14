@@ -20,7 +20,7 @@ Still is a local-first, installable productivity PWA. It includes tasks, habits,
 4. Press **Save**.
 5. Wait until GitHub displays the published website URL. It will look like `https://YOUR-USERNAME.github.io/REPOSITORY-NAME/`.
 
-## 3. Set up Google Calendar (view and create events)
+## 3. Set up Google Calendar (read-only)
 
 ### A. Google Cloud project
 
@@ -85,7 +85,7 @@ Upload changed files to the same repository and commit to `main`. GitHub Pages w
 ## Troubleshooting
 
 - **No Google calendars appear:** confirm Calendar API is enabled, the correct OAuth client ID is saved, the exact Pages origin is listed, and the Google account is a test user. Disconnect/reconnect after changing scopes.
-- **Events do not load:** connect again, select calendars, then use Refresh. Check that the selected calendars have events in the displayed range.
-- **Create event says connect first:** return to Settings and connect Google again; access tokens are session-only.
+- **Google events do not load:** connect again, select calendars, then use Refresh. Check that the selected calendars have events in the displayed range. Still-created events do not require Google connection.
+- **Google events do not appear:** return to Settings and connect Google again; access tokens are session-only. You can always create private Still events without connecting Google.
 - **Google origin error:** use the origin only, e.g. `https://yourname.github.io`, not `https://yourname.github.io/repository/`.
 - **Canvas sync fails:** verify the Canvas base URL and token. A CORS error means the school may require a server-side integration, which is intentionally not included in this no-backend version.
