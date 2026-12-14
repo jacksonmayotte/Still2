@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#09090b">
+  <meta name="description" content="Still — a calm space for your schedule, tasks, and habits.">
+  <title>Still</title>
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" href="./icon-192.png">
+  <link rel="apple-touch-icon" href="./icon-192.png">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="#" data-page="today"><span class="brand-mark">s</span><span>still</span></a>
+      <div class="nav-label">WORKSPACE</div>
+      <nav class="main-nav">
+        <button class="nav-item active" data-page="today"><span>◷</span> Today</button>
+        <button class="nav-item" data-page="calendar"><span>▦</span> Calendar</button>
+        <button class="nav-item" data-page="tasks"><span>☷</span> Tasks</button>
+        <button class="nav-item" data-page="habits"><span>◉</span> Habits</button>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="connection-mini" id="connection-mini"><span class="status-dot"></span><span>Calendar not connected</span></div>
+        <button class="nav-item" data-page="settings"><span>⚙</span> Settings</button>
+        <div class="sidebar-foot">A little more present.</div>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div class="mobile-brand"><span class="brand-mark">s</span> still</div>
+        <div class="topbar-date" id="topbar-date"></div>
+        <button class="avatar" id="quick-add" aria-label="Add new item">+</button>
+      </header>
+
+      <section class="page active" id="page-today">
+        <div class="page-heading">
+          <div><div class="eyebrow" id="greeting">YOUR SPACE</div><h1>Today<span class="period">.</span></h1><p class="muted" id="today-long-date"></p></div>
+          <button class="primary-button" id="today-add">＋ Add new</button>
+        </div>
+        <div class="dashboard-grid">
+          <div class="panel schedule-panel">
+            <div class="panel-heading"><div><h2>Today's schedule</h2><p class="muted">A clear view of what's ahead.</p></div><button class="text-button" data-page="calendar">View calendar ↗</button></div>
+            <div id="today-events" class="event-list"><div class="empty-state">Connect Google Calendar to see your schedule here.</div></div>
+          </div>
+          <div class="panel focus-panel">
+            <div class="panel-heading"><div><h2>Daily focus</h2><p class="muted">Small steps count.</p></div></div>
+            <div class="focus-number" id="focus-count">0<span>/0</span></div><div class="progress-track"><div id="focus-progress" class="progress-fill"></div></div>
+            <p class="muted small">tasks completed today</p>
+            <div class="panel-divider"></div>
+            <div class="panel-heading compact"><h3>Habits</h3><button class="text-button" data-page="habits">See all</button></div>
+            <div id="today-habits" class="mini-habits"><div class="empty-state">Add a habit to start building consistency.</div></div>
+          </div>
+          <div class="panel tasks-panel">
+            <div class="panel-heading"><div><h2>Up next</h2><p class="muted">Your open tasks.</p></div><button class="text-button" data-page="tasks">All tasks ↗</button></div>
+            <div id="today-tasks" class="task-list"></div>
+          </div>
+          <div class="quote-card"><div class="quote-mark">“</div><p>Make room for what matters.</p><span>ONE THING AT A TIME</span></div>
+        </div>
+      </section>
+
+      <section class="page" id="page-calendar">
+        <div class="page-heading"><div><div class="eyebrow">YOUR TIME</div><h1>Calendar<span class="period">.</span></h1><p class="muted">Your calendars, together in one place.</p></div><button class="primary-button" id="create-event">＋ Create event</button></div>
+        <div class="panel calendar-panel">
+          <div class="calendar-toolbar"><button class="icon-button" id="prev-month">‹</button><h2 id="month-label"></h2><button class="icon-button" id="next-month">›</button><button class="text-button today-link" id="go-today">Today</button><button class="secondary-button" id="refresh-calendar">↻ Refresh</button></div>
+          <div class="calendar-weekdays"><span>Sun</span><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span></div>
+          <div id="calendar-grid" class="calendar-grid"></div>
+          <div class="calendar-legend"><span><i class="legend-dot google"></i> Google Calendar</span><span><i class="legend-dot local"></i> Still tasks</span></div>
+        </div>
+        <div class="panel selected-day-panel"><div class="panel-heading"><div><h2 id="selected-day-title">Selected day</h2><p class="muted">Events and tasks for this day.</p></div></div><div id="selected-day-items" class="event-list"></div></div>
+      </section>
+
+      <section class="page" id="page-tasks">
+        <div class="page-heading"><div><div class="eyebrow">MAKE IT HAPPEN</div><h1>Tasks<span class="period">.</span></h1><p class="muted">Turn plans into progress.</p></div><button class="primary-button" id="new-task">＋ Add task</button></div>
+        <div class="panel"><div class="filter-row"><button class="filter active" data-filter="open">To do</button><button class="filter" data-filter="done">Completed</button><button class="filter" data-filter="all">All</button></div><div id="all-tasks" class="task-list roomy"></div></div>
+      </section>
+
+      <section class="page" id="page-habits">
+        <div class="page-heading"><div><div class="eyebrow">SHOW UP FOR YOURSELF</div><h1>Habits<span class="period">.</span></h1><p class="muted">Consistency over perfection.</p></div><button class="primary-button" id="new-habit">＋ Add habit</button></div>
+        <div id="habit-summary" class="stats-row"></div>
+        <div class="panel"><div class="panel-heading"><div><h2>Your habits</h2><p class="muted">Check in when you've completed a habit.</p></div></div><div id="all-habits" class="habit-list"></div></div>
+      </section>
+
+      <section class="page" id="page-settings">
+        <div class="page-heading"><div><div class="eyebrow">MAKE IT YOURS</div><h1>Settings<span class="period">.</span></h1><p class="muted">Manage your connections and preferences.</p></div></div>
+        <div class="settings-grid">
+          <div class="panel settings-card"><div class="settings-icon">▦</div><h2>Google Calendar</h2><p class="muted">Connect your Google account to view your existing calendars in Still. Google events are read-only; events you create in Still stay private to this app.</p><div id="google-status" class="connection-status">Not connected</div><label class="field-label" for="google-client-id">Google OAuth Client ID</label><input id="google-client-id" class="text-input" placeholder="xxxx.apps.googleusercontent.com" autocomplete="off"><p class="hint">Your Web application OAuth client ID. It is not a password.</p><div class="button-row"><button class="primary-button" id="save-google">Save client ID</button><button class="secondary-button" id="connect-google">Connect Google</button></div><div id="calendar-choices" class="calendar-choices"></div><button class="text-button danger-text" id="disconnect-google">Disconnect Google Calendar</button></div>
+          <div class="panel settings-card"><div class="settings-icon">▤</div><h2>Canvas LMS</h2><p class="muted">Bring course assignments and due dates into your Still calendar.</p><label class="field-label" for="canvas-url">Canvas school URL</label><input id="canvas-url" class="text-input" placeholder="https://your-school.instructure.com"><label class="field-label" for="canvas-token">Canvas access token</label><input id="canvas-token" class="text-input" type="password" placeholder="Paste your Canvas token"><p class="hint">Stored only in this browser on this device. Anyone with access to this browser profile may be able to use it.</p><div class="button-row"><button class="primary-button" id="save-canvas">Save Canvas settings</button><button class="secondary-button" id="sync-canvas">Sync assignments</button></div><div id="canvas-status" class="connection-status">Not connected</div></div>
+          <div class="panel settings-card"><div class="settings-icon">◌</div><h2>Your data</h2><p class="muted">Tasks, habits, settings, and cached items are stored locally in this browser. Google events remain in Google Calendar.</p><button class="secondary-button" id="export-data">Export Still data</button><button class="text-button danger-text" id="clear-data">Clear local Still data</button><p class="hint">Export a backup before clearing data or clearing Safari website data.</p></div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <dialog id="item-dialog" class="modal">
+    <form method="dialog" id="item-form">
+      <div class="modal-heading"><div><div class="eyebrow" id="modal-eyebrow">NEW ITEM</div><h2 id="modal-title">Create something</h2></div><button class="icon-button close-dialog" aria-label="Close">×</button></div>
+      <div id="modal-fields"></div>
+      <div class="modal-actions"><button type="button" class="secondary-button close-dialog">Cancel</button><button type="submit" class="primary-button" id="modal-submit">Save</button></div>
+      <p class="form-error" id="form-error"></p>
+    </form>
+  </dialog>
+
+  <div class="toast" id="toast" role="status"></div>
+  <script src="https://accounts.google.com/gsi/client" async defer></script>
+  <script src="https://apis.google.com/js/api.js" async defer></script>
+  <script src="./app.js"></script>
+</body>
+</html>
