@@ -49,7 +49,6 @@
     $("#focus-count").innerHTML=completed+'<span>/'+total+'</span>';
     $("#focus-progress").style.width=(total?completed/total*100:0)+"%";
     const tasks=open.sort((a,b)=>(a.date||"9999").localeCompare(b.date||"9999")).slice(0,5);
-    const googleToday=eventsFor(today).filter(e=>e.source==="google");
     const dailyRows=tasks.map(taskHTML).concat(googleToday.map(googleEventTaskHTML));
     $("#today-tasks").innerHTML=dailyRows.length?dailyRows.join(""):'<div class="empty-state">Nothing waiting. Add a task when you are ready.</div>';
     bindTaskRows($("#today-tasks")); bindGoogleEventTasks($("#today-tasks"));
