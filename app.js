@@ -59,10 +59,22 @@
   function taskHTML(t){return `<div class="task-row ${t.done?"done":""}" data-task="${t.id}"><button class="check-button ${t.done?"checked":""}" data-task-check="${t.id}">${t.done?"✓":""}</button><div class="task-copy"><strong>${esc(t.title)}</strong><small>${t.date?`Due ${prettyDate(t.date,{month:"short",day:"numeric"})}`:"No due date"}${t.notes?" · "+esc(t.notes):""}</small></div><button class="delete-button" data-task-delete="${t.id}" aria-label="Delete task">×</button></div>`}
   function googleEventKey(e){return (e._calendarId||"google")+":"+e.id;}
   function googleEventDone(e){return !!((data.eventChecks||{})[googleEventKey(e)]);}
-  function googleEventTaskHTML(e){const done=googleEventDone(e);return '<div class="task-row '+(done?"done":"")+'"><button class="check-button '+(done?"checked":"")+'" data-google-event-check="'+esc(googleEventKey(e))+'" aria-label="'+(done?"Mark event incomplete":"Mark event complete")+'">'+(done?"✓":"")+'</button><div class="task-copy"><strong>'+esc(e.summary||"Untitled event")+'</strong><small>'+esc(eventTime(e))+' · Google Calendar</small></div></div>';}
+  function googleEventTaskHTML(e,includeDate=false){
+    const done=googleEventDone(e);
+    const day=(e.start?.dateTime||e.start?.date||"").slice(0,10);
+    const when=(includeDate&&day?prettyDate(day,{month:"short",day:"numeric"})+" · ":"")+eventTime(e);
+    return '<div class="task-row '+(done?"done":"")+'"><button class="check-button '+(done?"checked":"")+'" data-google-event-check="'+esc(googleEventKey(e))+'" aria-label="'+(done?"Mark event incomplete":"Mark event complete")+'">'+(done?"✓":"")+'</button><div class="task-copy"><strong>'+esc(e.summary||"Untitled event")+'</strong><small>'+esc(when)+' · Google Calendar</small></div></div>';
+  }
   function bindGoogleEventTasks(root){$("[data-google-event-check]",root).forEach(b=>b.onclick=()=>{const key=b.dataset.googleEventCheck;data.eventChecks=data.eventChecks||{};data.eventChecks[key]=!data.eventChecks[key];save();renderAll();});}
   function bindTaskRows(root){$$("[data-task-check]",root).forEach(b=>b.onclick=()=>{const t=data.tasks.find(x=>x.id===b.dataset.taskCheck);if(t){t.done=!t.done;save();renderAll()}});$$("[data-task-delete]",root).forEach(b=>b.onclick=()=>{data.tasks=data.tasks.filter(t=>t.id!==b.dataset.taskDelete);save();renderAll();toast("Task deleted.")})}
-  function renderTasks(){const list=data.tasks.filter(t=>taskFilter==="all"||(taskFilter==="done"?t.done:!t.done)).sort((a,b)=>(a.date||"9999").localeCompare(b.date||"9999"));$("#all-tasks").innerHTML=list.length?list.map(taskHTML).join(""):'<div class="empty-state">No tasks here yet.</div>';bindTaskRows($("#all-tasks"))}
+  function renderTasks(){
+    const list=data.tasks.filter(t=>taskFilter==="all"||(taskFilter==="done"?t.done:!t.done)).sort((a,b)=>(a.date||"9999").localeCompare(b.date||"9999"));
+    const google=cachedEvents.map(e=>({...e,source:"google"})).filter(e=>taskFilter==="all"||(taskFilter==="done"?googleEventDone(e):!googleEventDone(e))).sort((a,b)=>(a.start?.dateTime||a.start?.date||"").localeCompare(b.start?.dateTime||b.start?.date||""));
+    const rows=list.map(taskHTML).concat(google.map(e=>googleEventTaskHTML(e,true)));
+    $("#all-tasks").innerHTML=rows.length?rows.join(""):'<div class="empty-state">No tasks here yet.</div>';
+    bindTaskRows($("#all-tasks"));
+    bindGoogleEventTasks($("#all-tasks"));
+  }
   function dueHabits(day){return data.habits.filter(h=>{if(h.frequency==="daily")return true;if(h.frequency==="weekly")return new Date(day+"T12:00:00").getDay()===Number(h.weekday??1);if(h.frequency==="monthly")return parseDate(day).getDate()===Number(h.monthday??1);return true})}
   function isChecked(id,day){return !!(data.checks[id]||{})[day]}
   function bindChecks(root){$$("[data-check]",root).forEach(b=>b.onclick=()=>{const id=b.dataset.check;data.checks[id]=data.checks[id]||{};const day=isoDate(new Date());data.checks[id][day]=!data.checks[id][day];save();renderAll()})}
