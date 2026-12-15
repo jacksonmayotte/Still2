@@ -42,8 +42,12 @@
   function renderAll(){renderToday();renderTasks();renderHabits();renderCalendar();renderSettings();}
   function renderToday(){
     const today=isoDate(new Date()), open=data.tasks.filter(t=>!t.done), done=data.tasks.filter(t=>t.done&&t.date===today);
-    $("#focus-count").innerHTML=`${done.length}<span>/${data.tasks.filter(t=>t.date===today).length}</span>`;
-    const total=data.tasks.filter(t=>t.date===today).length; $("#focus-progress").style.width=(total?done.length/total*100:0)+"%";
+    const googleToday=eventsFor(today).filter(e=>e.source==="google");
+    const googleDone=googleToday.filter(googleEventDone).length;
+    const total=data.tasks.filter(t=>t.date===today).length+googleToday.length;
+    const completed=done.length+googleDone;
+    $("#focus-count").innerHTML=completed+'<span>/'+total+'</span>';
+    $("#focus-progress").style.width=(total?completed/total*100:0)+"%";
     const tasks=open.sort((a,b)=>(a.date||"9999").localeCompare(b.date||"9999")).slice(0,5);
     const googleToday=eventsFor(today).filter(e=>e.source==="google");
     const dailyRows=tasks.map(taskHTML).concat(googleToday.map(googleEventTaskHTML));
