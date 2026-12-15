@@ -66,8 +66,8 @@
     const when=(includeDate&&day?prettyDate(day,{month:"short",day:"numeric"})+" · ":"")+eventTime(e);
     return '<div class="task-row '+(done?"done":"")+'"><button class="check-button '+(done?"checked":"")+'" data-google-event-check="'+esc(googleEventKey(e))+'" aria-label="'+(done?"Mark event incomplete":"Mark event complete")+'">'+(done?"✓":"")+'</button><div class="task-copy"><strong>'+esc(e.summary||"Untitled event")+'</strong><small>'+esc(when)+' · Google Calendar</small></div></div>';
   }
-  function bindGoogleEventTasks(root){if(!root)return;root.querySelectorAll("[data-google-event-check]").forEach(b=>{b.onclick=()=>{const key=b.dataset.googleEventCheck;data.eventChecks=data.eventChecks||{};data.eventChecks[key]=!data.eventChecks[key];save();renderAll();};});}
-  function bindTaskRows(root){$$("[data-task-check]",root).forEach(b=>b.onclick=()=>{const t=data.tasks.find(x=>x.id===b.dataset.taskCheck);if(t){t.done=!t.done;save();renderAll()}});$$("[data-task-delete]",root).forEach(b=>b.onclick=()=>{data.tasks=data.tasks.filter(t=>t.id!==b.dataset.taskDelete);save();renderAll();toast("Task deleted.")})}
+  function bindGoogleEventTasks(root){if(!root)return;root.querySelectorAll("[data-google-event-check]").forEach(b=>{b.onclick=()=>{const key=b.dataset.googleEventCheck;if(!key)return;data.eventChecks=data.eventChecks||{};data.eventChecks[key]=!data.eventChecks[key];save();renderAll();};});}
+  function bindTaskRows(root){if(!root)return;root.querySelectorAll("[data-task-check]").forEach(b=>{b.onclick=()=>{const t=data.tasks.find(x=>x.id===b.dataset.taskCheck);if(t){t.done=!t.done;save();renderAll();}};});root.querySelectorAll("[data-task-delete]").forEach(b=>{b.onclick=()=>{data.tasks=data.tasks.filter(t=>t.id!==b.dataset.taskDelete);save();renderAll();toast("Task deleted.");};});}
   function renderTasks(){
     const list=data.tasks.filter(t=>taskFilter==="all"||(taskFilter==="done"?t.done:!t.done)).sort((a,b)=>(a.date||"9999").localeCompare(b.date||"9999"));
     const todayKey=isoDate(new Date());
