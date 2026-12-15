@@ -5,3 +5,54 @@
 @media(max-width:650px){.sidebar{inset:auto 0 0;width:100%;height:68px;padding:5px 8px;background:#101014ee;backdrop-filter:blur(18px);border-right:0;border-top:1px solid #292930;display:block}.brand,.nav-label,.sidebar-bottom{display:none}.main-nav{height:100%;display:grid;grid-template-columns:repeat(5,1fr);gap:2px}.nav-item{padding:6px 2px;display:flex;flex-direction:column;justify-content:center;gap:3px;text-align:center;font-size:9px;border-radius:8px}.nav-item span{font-size:17px}.main{margin:0;padding:0 16px 90px}.topbar{height:58px;justify-content:space-between}.mobile-brand{display:flex;align-items:center;gap:8px;font:800 17px Manrope;letter-spacing:-1px;color:#eee}.mobile-brand .brand-mark{width:24px;height:24px;font-size:17px;border-radius:8px}.avatar{margin:0}.page{padding-top:28px}.page-heading{align-items:center;margin-bottom:21px}.page-heading h1{font-size:35px}.page-heading .muted{font-size:11px}.page-heading .primary-button{padding:10px 11px;font-size:11px}.panel{padding:17px;border-radius:15px}.dashboard-grid{gap:12px}.calendar-day{min-height:75px;padding:5px 3px}.day-chip{font-size:8px;padding:3px}.calendar-toolbar{gap:7px}.calendar-toolbar h2{min-width:0;flex:1;font-size:14px}.calendar-toolbar .secondary-button{font-size:10px;padding:8px}.calendar-toolbar .today-link{display:none}.stats-row{gap:7px}.stat-card{padding:12px}.stat-card strong{font-size:22px}.settings-card{padding:18px}.form-grid{grid-template-columns:1fr 1fr}.event-time{width:53px}.calendar-weekdays span{font-size:9px}.quote-card p{font-size:16px}}
 
 .choice-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}.choice-button{display:flex;flex-direction:column;align-items:flex-start;gap:8px;text-align:left;padding:15px 11px;background:#1b1b20;border:1px solid #303038;border-radius:11px;color:#eee;font-size:19px}.choice-button b{font-size:12px}.choice-button small{font-size:9px;color:#888892;line-height:1.4}.choice-button:hover{border-color:#777}
+
+
+@media(max-width:650px){
+.main{width:100%;max-width:none;padding:0 13px 104px}
+.page{padding-top:22px}
+.page-heading{gap:10px;align-items:flex-end;margin-bottom:17px}
+.page-heading h1{font-size:32px;letter-spacing:-1.5px}
+.page-heading .muted{font-size:11px;max-width:220px}
+.page-heading .primary-button{white-space:nowrap;min-height:42px;padding:10px 12px}
+.dashboard-grid{grid-template-columns:minmax(0,1fr);gap:11px}
+.schedule-panel,.focus-panel,.tasks-panel,.quote-card{min-width:0}
+.panel{padding:15px}
+.panel-heading{gap:8px;margin-bottom:14px}
+.panel-heading h2{font-size:15px}
+.panel-heading .muted{font-size:10px}
+.event-row{gap:9px;padding:11px 9px}
+.event-time{width:58px;font-size:10px}
+.event-info strong,.event-info small{white-space:normal;overflow-wrap:anywhere}
+.task-row{gap:9px;padding:12px 9px}
+.check-button{width:25px;height:25px;min-width:25px}
+.task-copy strong{font-size:12px;overflow-wrap:anywhere}
+.task-copy small{line-height:1.45}
+.calendar-panel{padding:12px 9px}
+.calendar-toolbar{display:grid;grid-template-columns:36px minmax(0,1fr) 36px auto;gap:6px;margin-bottom:13px}
+.calendar-toolbar h2{min-width:0;text-align:center;font-size:14px;white-space:nowrap}
+.calendar-toolbar .icon-button{width:34px;height:36px}
+.calendar-toolbar .today-link{display:inline-block;margin:0;padding:8px 4px}
+.calendar-toolbar .secondary-button{grid-column:1/-1;width:100%;min-height:38px;font-size:11px}
+.calendar-weekdays span{padding:7px 0;font-size:10px}
+.calendar-day{min-width:0;min-height:62px;padding:4px 2px}
+.day-number{width:21px;height:21px;font-size:10px}
+.day-chip{font-size:7px;line-height:1.2;padding:3px 2px;margin-top:3px}
+.calendar-legend{display:grid;gap:7px;font-size:10px;margin-top:12px}
+.selected-day-panel{margin-top:11px}
+.stats-row{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.stat-card{padding:10px 7px;min-width:0}
+.stat-card strong{font-size:20px}
+.stat-card span{font-size:9px}
+.form-grid{grid-template-columns:1fr}
+.choice-grid{grid-template-columns:1fr}
+.choice-button{flex-direction:row;align-items:center}
+.choice-button small{margin-left:auto}
+.modal{max-height:calc(100dvh - 24px);overflow:auto}
+.modal form{padding:19px}
+.modal-actions{position:sticky;bottom:-19px;background:#141418;padding:12px 0 2px}
+.weekday-picker{grid-template-columns:repeat(4,minmax(0,1fr))}
+}
+.weekday-picker{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
+.weekday-picker label{display:flex;flex-direction:column;align-items:center;gap:5px;background:#1b1b20;border:1px solid #303038;border-radius:9px;padding:8px 2px;color:#c9c9d0;font-size:10px}
+.weekday-picker input{accent-color:#e2e2e8;margin:0}
+.weekday-picker label:has(input:checked){border-color:#aaaab5;background:#292930;color:#fff}
